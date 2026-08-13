@@ -59,9 +59,7 @@ const optionshort = { month: "short", day: "numeric", year: "numeric" };
 let myDateshort = new Date().toLocaleDateString("en-US", optionshort);
 let dateToday = new Date().toISOString().split("T")[0];
 dateShow.innerHTML = myDateshort;
-
 /* toggle between sections $add actvie section*/
-
 allLinks.forEach((link) => {
   link.addEventListener("click", function () {
     allLinks.forEach((l) => {
@@ -79,7 +77,6 @@ allLinks.forEach((link) => {
     document.getElementById(link.getAttribute("data-section")).classList.remove("hidden");
   });
 });
-
 /* helper functions */
 function formatedDate(d) {
   const year = d.getFullYear();
@@ -87,14 +84,12 @@ function formatedDate(d) {
   const day = String(d.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
-
 function setMaxDate() {
   const today = formatedDate(new Date());
   apodDateInput.max = today;
   apodDateInput.value = today;
 }
 setMaxDate();
-
 function formatApiDate(apiDate) {
   const [year, month, day] = apiDate.split("-");
   const dateObj = new Date(year, month - 1, day);
@@ -104,7 +99,6 @@ function formatApiDate(apiDate) {
     year: "numeric",
   });
 }
-
 async function getDataToday(d) {
   const apiKey = "VeYlhrb2G6r5Ba6LuflmvoVCt5dpgzhmJgF0mvsF";
 
@@ -169,11 +163,8 @@ apodDateInput.addEventListener("change", function () {
     dateShow.textContent = formattedDate;
   }
 });
-
 // ---------------------------------------------------------------
-
 /*get launches*/
-
 async function getLaunches() {
   try {
     let res = await fetch(
@@ -346,7 +337,6 @@ async function getLaunches() {
     </div>
 </div>
   `;
-
     // displayLaunches(mydata);
   } catch (error) {
     console.error("Could not fetch Launches data:", error.message);
@@ -354,21 +344,11 @@ async function getLaunches() {
   } finally {
   }
 }
-
 getLaunches();
-
 function displayLaunches(launches) {
   let temp = ``;
   //   console.log(launches.results);
-
   for (let i = 1; i < launches.results.length; i++) {
-    // let imgSrc = launches.results[i]?.image?.image_url;
-    //     if (!imgSrc || imgSrc.includes("lldev")) {
-    //       imgSrc = "./assets/images/launch-placeholder.png";
-    //     }
-
-    // console.log(`Card ${i} final image source:`, imgSrc);
-
     let netDate = new Date(launches.results[i].net);
     let formattedDate = netDate.toLocaleDateString("en-US", {
       month: "long",
@@ -379,7 +359,7 @@ function displayLaunches(launches) {
       netDate.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
-        hour12: true, // Ensures AM/PM format
+        hour12: true, 
         timeZone: "UTC",
       }) + " UTC";
     temp += `<div class="bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group cursor-pointer" >
@@ -446,11 +426,8 @@ function displayLaunches(launches) {
   }
   launchesGrid.innerHTML = temp;
 }
-
 // ---------------------------------------------------------------------
-
 /*part 3 allplanets*/
-
 async function getAllPLanets() {
   try {
     let res = await fetch(
@@ -469,9 +446,7 @@ async function getAllPLanets() {
     alert("Please try again later.");
   }
 }
-
 getAllPLanets();
-
 function displayPlanets(planet) {
   let temp = "";
   for (let i = 0; i < planet.length; i++) {
@@ -498,7 +473,6 @@ function displayPlanets(planet) {
   planetsGrid.innerHTML = temp;
   displayTargetPlanet(6);
 }
-
 function displayTargetPlanet(i) {
   planetDetailImage.setAttribute("src", `${arrtemp[i].image}`);
   planetDetailName.innerHTML = arrtemp[i].englishName;
@@ -544,13 +518,9 @@ function displayTargetPlanet(i) {
   planetEscape.innerHTML = `${(arrtemp[i].escape / 1000).toFixed(2)} km/s`;
   planetEscape.innerHTML = `${(arrtemp[i].escape / 1000).toFixed(2)} km/s`;
 }
-
 /* table comparison */
-
 function populateComparisonTable() {
   const tableBody = document.getElementById("planet-comparison-tbody");
-  // if (!tableBody || !arrtemp || arrtemp.length === 0) return;
-
   const EARTH_MASS = 5.97237e24;
   let rowsHtml = "";
   for (let i = 0; i < arrtemp.length; i++) {
@@ -572,24 +542,20 @@ function populateComparisonTable() {
       bgColor = "rgba(6, 182, 212, 0.5)";   
       textColor = "#cffafe";                
     }
-
     const distanceAU = p.semimajorAxis ? (p.semimajorAxis / 149597870.7).toFixed(2) : "0.00";
     const diameter = p.meanRadius ? Math.round(p.meanRadius * 2).toLocaleString() : "N/A";
     const moonsCount = p.moons ? p.moons.length : 0;
-    
     let relativeMass = "N/A";
     if (p.mass) {
       const totalMass = p.mass.massValue * Math.pow(10, p.mass.massExponent);
       relativeMass = Number((totalMass / EARTH_MASS).toFixed(3)).toString();
     }
-
     let orbitalPeriod = "N/A";
     if (p.sideralOrbit) {
       orbitalPeriod = p.sideralOrbit < 365 
         ? `${Math.round(p.sideralOrbit)} days` 
         : `${(p.sideralOrbit / 365.256).toFixed(1)} years`;
     }
-
     rowsHtml += `
       <tr class="hover:bg-slate-800/30 transition-colors">
         <td class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-900 z-10">
@@ -610,7 +576,6 @@ function populateComparisonTable() {
       </tr>
     `;
   }
-
   tableBody.innerHTML = rowsHtml;
 }
 
